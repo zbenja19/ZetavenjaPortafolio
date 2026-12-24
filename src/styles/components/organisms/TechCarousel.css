@@ -1,12 +1,68 @@
-@media (max-width: 767px) {
-  .tech-carousel {
-    padding-block: 1.5rem 2rem;
-  }
+.tech-carousel {
+  overflow: hidden;
+  padding-block: 2rem 2.5rem;
+}
 
-  .tech-carousel__header {
-    width: calc(100% - 2rem);
-  }
+.tech-carousel__header {
+  width: min(100% - 2rem, 82rem);
+  margin-inline: auto;
+}
 
+.tech-carousel__eyebrow {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.tech-carousel__title {
+  margin: 0.25rem 0 0;
+  font-size: clamp(1.5rem, 4vw, 1.875rem);
+  font-weight: 700;
+}
+
+.tech-carousel__track {
+  display: flex;
+  width: max-content;
+  margin: 0;
+  padding: 1.5rem 0 0;
+  list-style: none;
+  animation: tech-scroll 30s linear infinite;
+}
+
+.tech-carousel__item {
+  padding-right: 1rem;
+  white-space: nowrap;
+}
+
+.tech-carousel__badge {
+  display: inline-flex;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 9999px;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+}
+
+.tech-carousel__logo {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: 0 0 auto;
+}
+
+.tech-carousel:hover .tech-carousel__track,
+.tech-carousel:focus-within .tech-carousel__track {
+  animation-play-state: paused;
+}
+
+@keyframes tech-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
   .tech-carousel__track {
     box-sizing: border-box;
     width: 100%;
