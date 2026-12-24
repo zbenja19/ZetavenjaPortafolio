@@ -1,8 +1,6 @@
 .footer-glass {
   width: 100%;
   margin-top: 5rem;
-
-  /* Liquid glass */
   border-top: 1px solid rgb(255 255 255 / 15%);
   background: linear-gradient(
     135deg,
@@ -15,52 +13,120 @@
   box-shadow: inset 0 1px 1px rgb(255 255 255 / 40%);
 }
 
+.footer-inner {
+  width: min(92%, 64rem);
+  margin-inline: auto;
+  padding-block: 2.5rem 1rem;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.footer-column {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.footer-brand,
+.footer-heading,
+.footer-description {
+  margin: 0;
+}
+
+.footer-brand {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.footer-heading {
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.footer-socials {
+  display: flex;
+  gap: 1rem;
+  font-size: 1.25rem;
+}
+
+.footer-contact a {
+  overflow-wrap: anywhere;
+}
+
+.footer-divider {
+  height: 1px;
+  margin-block: 1.5rem 1rem;
+  background: rgb(255 255 255 / 14%);
+}
+
+.footer-legal {
+  margin: 0;
+  text-align: center;
+  font-size: 0.875rem;
+  opacity: 0.6;
+}
+
 body {
-  overflow-x: clip;  /* evita la barra de scroll horizontal */
+  overflow-x: clip;
 }
-
 
 .whatsapp-float {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  background: #25d366;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  right: 1rem;
+  bottom: 1rem;
   z-index: 1000;
-  transition: transform 0.2s ease;
-}
-
-.whatsapp-float:hover {
-  color: #fff;
-  transform: scale(1.1);
-}
-
-.whatsapp-float {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  width: 60px;
-  height: 60px;
+  display: flex;
+  width: 3.5rem;
+  height: 3.5rem;
+  align-items: center;
+  justify-content: center;
   border-radius: 50%;
   background: #25d366;
   color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   font-size: 2rem;
   box-shadow: 0 4px 12px rgb(0 0 0 / 30%);
-  z-index: 1000;
   transition: transform 0.2s ease;
 }
 
 .whatsapp-float:hover {
+  color: #fff;
   transform: scale(1.1);
+}
+
+@media (max-width: 767px) {
+  .footer-glass {
+    margin-top: 3rem;
+  }
+
+  .footer-content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+  }
+
+  .footer-profile,
+  .footer-contact {
+    grid-column: 1 / -1;
+  }
+
+  .footer-inner {
+    padding-block: 2rem 1rem;
+  }
+
+  .footer-legal {
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .whatsapp-float {
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.75rem;
+  }
 }

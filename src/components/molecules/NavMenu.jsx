@@ -8,9 +8,13 @@ const links = [
   { label: 'Contacto', href: '/#contacto' },
 ]
 
-function NavMenu() {
+function NavMenu({ isOpen, onNavigate }) {
   return (
-    <nav className="nav-menu">
+    <nav
+      id="primary-navigation"
+      className={`nav-menu${isOpen ? ' nav-menu--open' : ''}`}
+      onClick={onNavigate}
+    >
       {links.map((link) => (
         <NavLink key={link.href} href={link.href}>
           {link.label}
