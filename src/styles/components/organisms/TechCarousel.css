@@ -1,12 +1,33 @@
 .tech-carousel {
   overflow: hidden;
-  padding-block: 2rem;
+  padding-block: 2rem 2.5rem;
+}
+
+.tech-carousel__header {
+  width: min(100% - 1rem, 82rem);
+  margin-inline: auto;
+}
+
+.tech-carousel__eyebrow {
+  margin: 0;
+  color: var(--color-primary);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.tech-carousel__title {
+  margin: 0.25rem 0 0;
+  font-size: clamp(1.5rem, 4vw, 1.875rem);
+  font-weight: 700;
 }
 
 .tech-carousel__track {
   display: flex;
   width: max-content;
-  animation: desplazar 25s linear infinite;
+  margin: 0;
+  padding: 1.5rem 0 0;
+  list-style: none;
+  animation: tech-scroll 30s linear infinite;
 }
 
 .tech-carousel__item {
@@ -14,6 +35,89 @@
   white-space: nowrap;
 }
 
-@keyframes desplazar {
-  to { transform: translateX(-50%); }
+.tech-carousel__badge {
+  display: inline-flex;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 9999px;
+  padding: 0.75rem 1.25rem;
+  font-weight: 600;
+}
+
+.tech-carousel__logo {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: 0 0 auto;
+}
+
+.tech-carousel:hover .tech-carousel__track,
+.tech-carousel:focus-within .tech-carousel__track {
+  animation-play-state: paused;
+}
+
+@media (max-width: 767px) {
+  .tech-carousel {
+    padding-block: 1.5rem 2rem;
+  }
+
+  .tech-carousel__header {
+    width: calc(100% - 2rem);
+  }
+
+  .tech-carousel__track {
+    box-sizing: border-box;
+    width: 100%;
+    overflow-x: auto;
+    padding: 1.25rem 1rem 0.75rem;
+    animation: none;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .tech-carousel__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tech-carousel__item {
+    scroll-snap-align: start;
+  }
+
+  .tech-carousel__item[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+@keyframes tech-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-carousel__track {
+    display: grid;
+    width: min(100% - 2rem, 82rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+    gap: 0.75rem;
+    overflow: visible;
+    margin-inline: auto;
+    padding: 1.25rem 0 0;
+    animation: none;
+  }
+
+  .tech-carousel__item {
+    padding: 0;
+  }
+
+  .tech-carousel__badge {
+    box-sizing: border-box;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .tech-carousel__item[aria-hidden="true"] {
+    display: none;
+  }
 }
