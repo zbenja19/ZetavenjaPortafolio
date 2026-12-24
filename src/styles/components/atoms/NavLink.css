@@ -1,0 +1,13 @@
+.nav-link {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  opacity: 0.8;
+  transition: opacity 180ms ease, color 180ms ease;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  color: var(--color-primary);
+  opacity: 1;
+}

@@ -1,0 +1,19 @@
+.tech-carousel {
+  overflow: hidden;
+  padding-block: 2rem;
+}
+
+.tech-carousel__track {
+  display: flex;
+  width: max-content;
+  animation: desplazar 25s linear infinite;
+}
+
+.tech-carousel__item {
+  padding-right: 1rem;
+  white-space: nowrap;
+}
+
+@keyframes desplazar {
+  to { transform: translateX(-50%); }
+}

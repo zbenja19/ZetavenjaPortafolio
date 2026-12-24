@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@plugin "daisyui" {
+  themes: light --default, dark --prefersdark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Fondo con color para que el vidrio tenga qué difuminar */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 20%, color-mix(in oklab, var(--color-primary) 40%, transparent), transparent 35%),
+    radial-gradient(circle at 80% 40%, color-mix(in oklab, var(--color-secondary) 30%, transparent), transparent 35%),
+    radial-gradient(circle at 40% 85%, color-mix(in oklab, var(--color-accent) 25%, transparent), transparent 35%);
+}
+
+/* Efecto reutilizable para nav y cards */
+.liquid-glass {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
+  background: linear-gradient(
+    135deg,
+    color-mix(in oklab, var(--color-base-content) 10%, transparent),
+    color-mix(in oklab, var(--color-base-content) 3%, transparent) 50%,
+    color-mix(in oklab, var(--color-base-content) 7%, transparent)
+  );
+  -webkit-backdrop-filter: blur(14px) saturate(180%) brightness(1.08);
+  backdrop-filter: blur(14px) saturate(180%) brightness(1.08);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 22%);
+  transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+/* Brillo en los bordes, lo que da sensación de grosor */
+.liquid-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 1px 1px 1px rgb(255 255 255 / 45%),
+    inset -1px -1px 1px rgb(255 255 255 / 20%),
+    inset 0 0 18px rgb(255 255 255 / 8%);
+}
+
+.liquid-glass:hover {
+  transform: scale(1.02);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 30%);
+}
+
+.navbar {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  z-index: 50;
+  width: 92%;
+  max-width: 56rem;
+  transform: translateX(-50%);
+}
+
+.navbar__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  border-radius: 9999px;
+  padding: 1rem 2rem;
+}
+
+.navbar__brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.navbar__brand-accent {
+  color: var(--color-primary);
+}
